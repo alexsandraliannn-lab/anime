@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Anime</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #061126;
+      --panel: rgba(7, 20, 48, .88);
+      --panel-2: rgba(24, 52, 95, .78);
+      --text: #f4f8ff;
+      --muted: #b4c5dd;
+      --accent: #53d7ff;
+      --accent-light: #8cecff;
+      --danger: #ff7b9e;
+      --success: #72f1cf;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(180deg, rgba(2, 8, 24, .72), rgba(5, 12, 30, .52)),
+        url("./798896421429859169.jpg") center center / cover fixed no-repeat,
+        var(--bg);
+    }
+
+    main {
+      width: min(720px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 64px 0;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent-light);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 8vw, 4.2rem);
+      line-height: 1;
+      letter-spacing: -.06em;
+      text-shadow: 0 3px 24px rgba(83, 215, 255, .24);
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .stat {
+      padding: 14px 16px;
+      border: 1px solid rgba(140, 236, 255, .24);
+      border-radius: 14px;
+      background: rgba(7, 20, 48, .68);
+      backdrop-filter: blur(12px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 15px 16px;
+      border: 1px solid rgba(140, 236, 255, .28);
+      border-radius: 12px;
+      outline: none;
+      color: var(--text);
+      background: rgba(7, 20, 48, .82);
+      backdrop-filter: blur(12px);
+      font: inherit;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(83, 215, 255, .16);
+    }
+
+    button {
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .add-button {
+      padding: 0 22px;
+      border-radius: 12px;
+      color: white;
+      background: linear-gradient(135deg, #53d7ff, #8b5cf6);
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .add-button:hover {
+      filter: brightness(1.12);
+      box-shadow: 0 8px 24px rgba(83, 215, 255, .22);
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter {
+      padding: 8px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .filter.active {
+      color: white;
+      background: rgba(83, 215, 255, .16);
+      box-shadow: inset 0 0 0 1px rgba(140, 236, 255, .22);
+    }
+
+    .clear-button {
+      padding: 8px 0;
+      color: var(--danger);
+      background: transparent;
+      font-size: .82rem;
+    }
+
+    .utility-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .mode-buttons,
+    .backup-buttons {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .utility-button {
+      padding: 9px 12px;
+      border: 1px solid rgba(140, 236, 255, .22);
+      border-radius: 9px;
+      color: var(--muted);
+      background: rgba(7, 20, 48, .72);
+    }
+
+    .utility-button.active {
+      color: white;
+      background: rgba(83, 215, 255, .16);
+      border-color: rgba(140, 236, 255, .42);
+    }
+
+    .form-message {
+      min-height: 22px;
+      margin: -8px 0 12px;
+      color: var(--danger);
+      font-size: .84rem;
+    }
+
+    .form-message.success {
+      color: var(--success);
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .anime-item {
+      padding: 16px;
+      border: 1px solid rgba(140, 236, 255, .21);
+      border-radius: 14px;
+      background: rgba(7, 20, 48, .78);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 28px rgba(0, 5, 20, .16);
+      animation: enter .22s ease-out;
+    }
+
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(5px); }
+    }
+
+    .item-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+      align-items: start;
+      gap: 12px;
+    }
+
+    .anime-title {
+      display: block;
+      font-size: 1.08rem;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+      line-height: 1.35;
+    }
+
+    .status-select {
+      min-width: 0;
+      max-width: 100%;
+      padding: 8px 28px 8px 10px;
+      border: 1px solid rgba(140, 236, 255, .25);
+      border-radius: 9px;
+      color: var(--text);
+      background: #0b2143;
+      font: inherit;
+      font-size: .78rem;
+      cursor: pointer;
+    }
+
+    .delete {
+      min-width: 36px;
+      min-height: 36px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      color: var(--muted);
+      background: transparent;
+      font-size: 1.05rem;
+    }
+
+    .delete:hover {
+      color: var(--danger);
+      background: rgba(251, 113, 133, .1);
+    }
+
+    .edit-button {
+      padding: 7px 9px;
+      border-radius: 8px;
+      color: var(--accent-light);
+      background: transparent;
+      font-size: .78rem;
+    }
+
+    .edit-button:hover {
+      background: rgba(83, 215, 255, .1);
+    }
+
+    .episode-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .episode-input {
+      width: 66px;
+      padding: 8px;
+      border: 1px solid rgba(140, 236, 255, .22);
+      border-radius: 8px;
+      color: var(--text);
+      background: rgba(3, 12, 31, .62);
+      font: inherit;
+      font-size: .82rem;
+    }
+
+    .episode-separator {
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .plus-one {
+      padding: 8px 11px;
+      border-radius: 8px;
+      color: #061126;
+      background: var(--success);
+      font-weight: 800;
+    }
+
+    .episode-label {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .compact .review,
+    .compact .review-label {
+      display: none;
+    }
+
+    .read-only .status-select,
+    .read-only .star,
+    .read-only .review,
+    .read-only .episode-input,
+    .read-only .plus-one,
+    .read-only .edit-button,
+    .read-only .delete {
+      pointer-events: none;
+      opacity: .58;
+    }
+
+    .utility-button:disabled,
+    .add-button:disabled,
+    .clear-button:disabled,
+    input:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(140, 236, 255, .12);
+    }
+
+    .rating {
+      display: flex;
+      gap: 2px;
+    }
+
+    .star {
+      padding: 2px;
+      min-width: 32px;
+      min-height: 32px;
+      color: #50627d;
+      background: transparent;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .star.active { color: #ffd166; }
+    .star:hover { color: #ffe09a; }
+
+    .rating-label {
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .review {
+      width: 100%;
+      min-height: 82px;
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid rgba(140, 236, 255, .22);
+      border-radius: 10px;
+      outline: none;
+      resize: vertical;
+      color: var(--text);
+      background: rgba(3, 12, 31, .62);
+      font: inherit;
+      line-height: 1.45;
+    }
+
+    .review:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(83, 215, 255, .12);
+    }
+
+    .review-label {
+      display: block;
+      margin-top: 12px;
+      color: var(--accent-light);
+      font-size: .78rem;
+      font-weight: 750;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(140, 236, 255, .22);
+      border-radius: 10px;
+      outline: none;
+      color: var(--text);
+      background: rgba(7, 20, 48, .72);
+      font: inherit;
+    }
+
+    .sort-select {
+      padding: 10px 28px 10px 12px;
+      border: 1px solid rgba(140, 236, 255, .22);
+      border-radius: 10px;
+      color: var(--text);
+      background: #0b2143;
+      font: inherit;
+    }
+
+    .empty {
+      padding: 34px 20px;
+      border: 1px dashed rgba(140, 236, 255, .35);
+      border-radius: 14px;
+      color: var(--muted);
+      background: rgba(7, 20, 48, .42);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        width: min(760px, calc(100% - 40px));
+        padding: 48px 0;
+      }
+      .stats {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .stat {
+        grid-column: span 2;
+      }
+      .stat:nth-child(4),
+      .stat:nth-child(5) {
+        grid-column: span 3;
+      }
+      .toolbar {
+        flex-wrap: wrap;
+      }
+      .filters {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        background-position: 62% center;
+        background-attachment: scroll;
+      }
+      main {
+        width: calc(100% - 20px);
+        padding: 38px 0 24px;
+      }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:last-child { grid-column: 1 / -1; }
+      .stat:nth-child(4),
+      .stat:nth-child(5) { grid-column: auto; }
+      .stat { grid-column: auto; }
+      .add-form { flex-direction: column; }
+      .add-button { padding: 14px; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .control-row { grid-template-columns: 1fr; }
+      .item-top { grid-template-columns: minmax(0, 1fr) auto; }
+      .anime-title { grid-column: 1 / -1; }
+      .status-select {
+        width: 100%;
+        grid-column: 1 / -1;
+      }
+      .sort-select,
+      .search,
+      input[type="text"],
+      .review { font-size: 16px; }
+      .sort-select { width: 100%; }
+      .filter {
+        flex: 1 1 calc(50% - 3px);
+        white-space: normal;
+      }
+      .item-meta {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 380px) {
+      main {
+        width: calc(100% - 16px);
+        padding-top: 28px;
+      }
+      h1 {
+        font-size: 2.35rem;
+      }
+      .subtitle {
+        font-size: .92rem;
+      }
+      .stat {
+        padding: 12px;
+      }
+      .anime-item {
+        padding: 13px;
+      }
+      .status-select {
+        padding-left: 8px;
+        font-size: .72rem;
+      }
+      .rating {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Anime Watchlist</p>
+      <h1>Daftar Anime</h1>
+      <p class="subtitle">Atur rencana, status tontonan, rating, dan ulasan anime dalam satu tempat.</p>
+    </header>
+
+    <section class="stats" aria-label="Statistik daftar">
+      <div class="stat"><strong id="total-count">0</strong><span>Total anime</span></div>
+      <div class="stat"><strong id="plan-count">0</strong><span>Masih rencana</span></div>
+      <div class="stat"><strong id="ready-count">0</strong><span>Sudah mau ditonton</span></div>
+      <div class="stat"><strong id="todo-count">0</strong><span>Belum ditonton</span></div>
+      <div class="stat"><strong id="done-count">0</strong><span>Sudah ditonton</span></div>
+    </section>
+
+    <form id="add-form" class="add-form">
+      <input id="anime-input" type="text" maxlength="100" placeholder="Tambahkan judul anime..." aria-label="Judul anime" required>
+      <button class="add-button" type="submit">Tambah</button>
+    </form>
+    <p id="form-message" class="form-message" aria-live="polite"></p>
+
+    <div class="utility-row">
+      <div class="mode-buttons">
+        <button id="compact-toggle" class="utility-button" type="button">Mode ringkas</button>
+        <button id="readonly-toggle" class="utility-button" type="button">Baca saja</button>
+      </div>
+      <div class="backup-buttons">
+        <button id="export-button" class="utility-button" type="button">Unduh Backup JSON</button>
+        <button id="import-button" class="utility-button" type="button">Impor JSON</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+
+    <div class="control-row">
+      <input id="search-input" class="search" type="search" placeholder="Cari judul anime atau ulasan..." aria-label="Cari anime">
+      <select id="sort-select" class="sort-select" aria-label="Urutkan daftar">
+        <option value="newest">Terbaru</option>
+        <option value="oldest">Terlama</option>
+        <option value="title">Judul A–Z</option>
+        <option value="rating">Rating tertinggi</option>
+      </select>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" aria-label="Filter daftar">
+        <button class="filter active" data-filter="all" type="button">Semua</button>
+        <button class="filter" data-filter="plan" type="button">Masih rencana</button>
+        <button class="filter" data-filter="ready" type="button">Sudah mau ditonton</button>
+        <button class="filter" data-filter="todo" type="button">Belum ditonton</button>
+        <button class="filter" data-filter="done" type="button">Sudah ditonton</button>
+      </div>
+      <button id="clear-completed" class="clear-button" type="button">Hapus yang sudah ditonton</button>
+    </div>
+
+    <ul id="anime-list" class="list"></ul>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "anime-watchlist";
+    const form = document.querySelector("#add-form");
+    const input = document.querySelector("#anime-input");
+    const list = document.querySelector("#anime-list");
+    const filterButtons = [...document.querySelectorAll(".filter")];
+    const clearCompletedButton = document.querySelector("#clear-completed");
+    const searchInput = document.querySelector("#search-input");
+    const sortSelect = document.querySelector("#sort-select");
+    const formMessage = document.querySelector("#form-message");
+    const compactToggle = document.querySelector("#compact-toggle");
+    const readonlyToggle = document.querySelector("#readonly-toggle");
+    const exportButton = document.querySelector("#export-button");
+    const importButton = document.querySelector("#import-button");
+    const importFile = document.querySelector("#import-file");
+    const statusLabels = {
+      plan: "Masih rencana",
+      ready: "Sudah mau ditonton",
+      todo: "Belum ditonton",
+      done: "Sudah ditonton"
+    };
+    let activeFilter = "all";
+    let searchTerm = "";
+    let sortMode = "newest";
+    let compactMode = false;
+    let readOnlyMode = false;
+    let anime = loadAnime();
+
+    function loadAnime() {
+      const savedText = localStorage.getItem(STORAGE_KEY);
+      if (!savedText) return [];
+
+      try {
+        const saved = JSON.parse(savedText);
+        if (!Array.isArray(saved)) return [];
+        return saved.filter(item =>
+          item && typeof item.id === "number" && typeof item.title === "string"
+        ).map(item => ({
+          id: item.id,
+          title: item.title,
+          status: statusLabels[item.status] ? item.status : (item.completed ? "done" : "todo"),
+          rating: Number.isInteger(item.rating) && item.rating >= 0 && item.rating <= 5 ? item.rating : 0,
+          review: typeof item.review === "string" ? item.review : "",
+          episodeCurrent: Number.isInteger(item.episodeCurrent) && item.episodeCurrent >= 0 ? item.episodeCurrent : 0,
+          episodeTotal: Number.isInteger(item.episodeTotal) && item.episodeTotal >= 0 ? item.episodeTotal : 0
+        }));
+      } catch (error) {
+        console.error("Data daftar anime tidak valid dan akan dihapus.", error);
+        localStorage.removeItem(STORAGE_KEY);
+        return [];
+      }
+    }
+
+    function saveAnime() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(anime));
+    }
+
+    function normalizeTitle(title) {
+      return title.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function showMessage(message, success = false) {
+      formMessage.textContent = message;
+      formMessage.classList.toggle("success", success);
+      window.clearTimeout(showMessage.timer);
+      showMessage.timer = window.setTimeout(() => {
+        formMessage.textContent = "";
+        formMessage.classList.remove("success");
+      }, 4000);
+    }
+
+    function loadPreferences() {
+      try {
+        const prefs = JSON.parse(localStorage.getItem("anime-ui-prefs"));
+        compactMode = Boolean(prefs && prefs.compact);
+        readOnlyMode = Boolean(prefs && prefs.readOnly);
+      } catch {
+        compactMode = false;
+        readOnlyMode = false;
+      }
+    }
+
+    function savePreferences() {
+      localStorage.setItem("anime-ui-prefs", JSON.stringify({
+        compact: compactMode,
+        readOnly: readOnlyMode
+      }));
+    }
+
+    function render() {
+      list.replaceChildren();
+      list.classList.toggle("compact", compactMode);
+      list.classList.toggle("read-only", readOnlyMode);
+      compactToggle.classList.toggle("active", compactMode);
+      readonlyToggle.classList.toggle("active", readOnlyMode);
+      compactToggle.textContent = compactMode ? "Mode ringkas: Aktif" : "Mode ringkas";
+      readonlyToggle.textContent = readOnlyMode ? "Baca saja: Aktif" : "Baca saja";
+      input.disabled = readOnlyMode;
+      form.querySelector(".add-button").disabled = readOnlyMode;
+      clearCompletedButton.disabled = readOnlyMode;
+      importButton.disabled = readOnlyMode;
+      const query = searchTerm.toLowerCase();
+      const filtered = anime.filter(item =>
+        (activeFilter === "all" || item.status === activeFilter) &&
+        (!query || item.title.toLowerCase().includes(query) || item.review.toLowerCase().includes(query))
+      ).sort((a, b) => {
+        if (sortMode === "oldest") return a.id - b.id;
+        if (sortMode === "title") return a.title.localeCompare(b.title, "id");
+        if (sortMode === "rating") return b.rating - a.rating || b.id - a.id;
+        return b.id - a.id;
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent = activeFilter === "all"
+          ? "Belum ada anime. Tambahkan judul pertama!"
+          : "Tidak ada anime pada filter ini.";
+        list.append(empty);
+      } else {
+        filtered.forEach(item => list.append(createAnimeItem(item)));
+      }
+
+      const count = status => anime.filter(item => item.status === status).length;
+      document.querySelector("#total-count").textContent = anime.length;
+      document.querySelector("#plan-count").textContent = count("plan");
+      document.querySelector("#ready-count").textContent = count("ready");
+      document.querySelector("#todo-count").textContent = count("todo");
+      document.querySelector("#done-count").textContent = count("done");
+      clearCompletedButton.hidden = count("done") === 0;
+    }
+
+    function createAnimeItem(item) {
+      const row = document.createElement("li");
+      row.className = "anime-item";
+
+      const top = document.createElement("div");
+      top.className = "item-top";
+
+      const title = document.createElement("span");
+      title.className = "anime-title";
+      title.textContent = item.title;
+
+      const statusSelect = document.createElement("select");
+      statusSelect.className = "status-select";
+      statusSelect.setAttribute("aria-label", `Status ${item.title}`);
+      Object.entries(statusLabels).forEach(([value, label]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        option.selected = item.status === value;
+        statusSelect.append(option);
+      });
+      statusSelect.addEventListener("change", () => {
+        item.status = statusSelect.value;
+        saveAnime();
+        render();
+      });
+
+      const editButton = document.createElement("button");
+      editButton.className = "edit-button";
+      editButton.type = "button";
+      editButton.textContent = "Edit";
+      editButton.addEventListener("click", () => {
+        const nextTitle = window.prompt("Edit judul anime:", item.title);
+        if (nextTitle === null) return;
+        const titleValue = nextTitle.trim();
+        if (!titleValue) {
+          showMessage("Judul anime tidak boleh kosong.");
+          return;
+        }
+        const duplicate = anime.some(current =>
+          current.id !== item.id && normalizeTitle(current.title) === normalizeTitle(titleValue)
+        );
+        if (duplicate) {
+          showMessage(`"${titleValue}" sudah ada di daftar.`);
+          return;
+        }
+        item.title = titleValue;
+        saveAnime();
+        render();
+        showMessage("Judul anime diperbarui.", true);
+      });
+
+      const remove = document.createElement("button");
+      remove.className = "delete";
+      remove.type = "button";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", `Hapus ${item.title}`);
+      remove.addEventListener("click", () => {
+        anime = anime.filter(current => current.id !== item.id);
+        saveAnime();
+        render();
+      });
+
+      top.append(title, statusSelect, editButton);
+
+      const meta = document.createElement("div");
+      meta.className = "item-meta";
+      const ratingWrap = document.createElement("div");
+      ratingWrap.className = "rating";
+      for (let star = 1; star <= 5; star++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `star${star <= item.rating ? " active" : ""}`;
+        button.textContent = "★";
+        button.setAttribute("aria-label", `Berikan rating ${star} bintang`);
+        button.addEventListener("click", () => {
+          item.rating = item.rating === star ? 0 : star;
+          saveAnime();
+          render();
+        });
+        ratingWrap.append(button);
+      }
+      const ratingLabel = document.createElement("span");
+      ratingLabel.className = "rating-label";
+      ratingLabel.textContent = item.rating ? `${item.rating}/5 bintang` : "Belum diberi rating";
+      meta.append(ratingWrap, ratingLabel);
+
+      const episodeRow = document.createElement("div");
+      episodeRow.className = "episode-row";
+      const currentEpisode = document.createElement("input");
+      currentEpisode.className = "episode-input";
+      currentEpisode.type = "number";
+      currentEpisode.min = "0";
+      currentEpisode.value = item.episodeCurrent;
+      currentEpisode.setAttribute("aria-label", `Episode sekarang ${item.title}`);
+      const totalEpisode = document.createElement("input");
+      totalEpisode.className = "episode-input";
+      totalEpisode.type = "number";
+      totalEpisode.min = "0";
+      totalEpisode.value = item.episodeTotal;
+      totalEpisode.setAttribute("aria-label", `Total episode ${item.title}`);
+      const separator = document.createElement("span");
+      separator.className = "episode-separator";
+      separator.textContent = "/";
+      const episodeLabel = document.createElement("span");
+      episodeLabel.className = "episode-label";
+      episodeLabel.textContent = "eps";
+      const plusOne = document.createElement("button");
+      plusOne.className = "plus-one";
+      plusOne.type = "button";
+      plusOne.textContent = "+1 ep";
+      plusOne.addEventListener("click", () => {
+        item.episodeCurrent = item.episodeTotal > 0
+          ? Math.min(item.episodeCurrent + 1, item.episodeTotal)
+          : item.episodeCurrent + 1;
+        saveAnime();
+        render();
+      });
+      currentEpisode.addEventListener("change", () => {
+        item.episodeCurrent = Math.max(0, Number.parseInt(currentEpisode.value, 10) || 0);
+        if (item.episodeTotal > 0) item.episodeCurrent = Math.min(item.episodeCurrent, item.episodeTotal);
+        saveAnime();
+        render();
+      });
+      totalEpisode.addEventListener("change", () => {
+        item.episodeTotal = Math.max(0, Number.parseInt(totalEpisode.value, 10) || 0);
+        if (item.episodeTotal > 0) item.episodeCurrent = Math.min(item.episodeCurrent, item.episodeTotal);
+        saveAnime();
+        render();
+      });
+      episodeRow.append(currentEpisode, separator, totalEpisode, episodeLabel, plusOne);
+
+      const reviewLabel = document.createElement("label");
+      reviewLabel.className = "review-label";
+      reviewLabel.textContent = "Ulasan";
+      const review = document.createElement("textarea");
+      review.className = "review";
+      review.maxLength = 500;
+      review.placeholder = "Tulis kesan, cerita favorit, atau alasan ingin menonton...";
+      review.value = item.review;
+      review.addEventListener("input", () => {
+        item.review = review.value;
+        saveAnime();
+      });
+
+      top.append(remove);
+      row.append(top, episodeRow, meta, reviewLabel, review);
+      return row;
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (readOnlyMode) {
+        showMessage("Mode baca saja aktif. Matikan dulu untuk mengubah daftar.");
+        return;
+      }
+      const title = input.value.trim();
+      if (!title) return;
+      const duplicate = anime.some(item => normalizeTitle(item.title) === normalizeTitle(title));
+      if (duplicate) {
+        showMessage(`"${title}" sudah ada di daftar.`);
+        input.focus();
+        return;
+      }
+
+      anime.unshift({
+        id: Date.now(),
+        title,
+        status: "plan",
+        rating: 0,
+        review: "",
+        episodeCurrent: 0,
+        episodeTotal: 0
+      });
+      input.value = "";
+      saveAnime();
+      render();
+      input.focus();
+      showMessage("Anime ditambahkan.", true);
+    });
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach(item => item.classList.toggle("active", item === button));
+        render();
+      });
+    });
+
+    clearCompletedButton.addEventListener("click", () => {
+      if (readOnlyMode) return;
+      anime = anime.filter(item => item.status !== "done");
+      saveAnime();
+      render();
+    });
+
+    searchInput.addEventListener("input", () => {
+      searchTerm = searchInput.value.trim();
+      render();
+    });
+
+    sortSelect.addEventListener("change", () => {
+      sortMode = sortSelect.value;
+      render();
+    });
+
+    compactToggle.addEventListener("click", () => {
+      compactMode = !compactMode;
+      savePreferences();
+      render();
+    });
+
+    readonlyToggle.addEventListener("click", () => {
+      readOnlyMode = !readOnlyMode;
+      savePreferences();
+      render();
+    });
+
+    exportButton.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ version: 1, anime }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `anime-watchlist-${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+      showMessage("Backup JSON berhasil diunduh.", true);
+    });
+
+    importButton.addEventListener("click", () => {
+      if (!readOnlyMode) importFile.click();
+    });
+    importFile.addEventListener("change", async () => {
+      if (readOnlyMode) {
+        importFile.value = "";
+        return;
+      }
+      const file = importFile.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const imported = Array.isArray(parsed) ? parsed : parsed.anime;
+        if (!Array.isArray(imported)) throw new Error("Format JSON tidak sesuai.");
+        const valid = imported.filter(item =>
+          item && typeof item.id === "number" && typeof item.title === "string"
+        ).map(item => ({
+          id: item.id,
+          title: item.title.trim(),
+          status: statusLabels[item.status] ? item.status : "plan",
+          rating: Number.isInteger(item.rating) && item.rating >= 0 && item.rating <= 5 ? item.rating : 0,
+          review: typeof item.review === "string" ? item.review : "",
+          episodeCurrent: Number.isInteger(item.episodeCurrent) && item.episodeCurrent >= 0 ? item.episodeCurrent : 0,
+          episodeTotal: Number.isInteger(item.episodeTotal) && item.episodeTotal >= 0 ? item.episodeTotal : 0
+        })).filter(item => item.title);
+        const unique = [];
+        const seen = new Set();
+        valid.forEach(item => {
+          const key = normalizeTitle(item.title);
+          if (!seen.has(key)) {
+            seen.add(key);
+            unique.push(item);
+          }
+        });
+        anime = unique;
+        saveAnime();
+        render();
+        showMessage(`Backup dipulihkan. ${valid.length - unique.length} judul duplikat dilewati.`, true);
+      } catch (error) {
+        showMessage(`Impor gagal: ${error.message}`);
+      } finally {
+        importFile.value = "";
+      }
+    });
+
+    loadPreferences();
+    render();
+  </script>
+</body>
+</html>
